@@ -42,7 +42,13 @@ Si querés añadir un nuevo campo, mantené la convención de exponer solo métr
 
 ## Status
 
-`status.json` se regenera automáticamente cada 6 horas vía `.github/workflows/status-cron.yml`, que corre `php bin/generate-status.php` y commitea el resultado al repo.
+`status.json` se genera con `php bin/generate-status.php`. El workflow `status-cron.yml` lo
+regenera cada 6 horas **solo cuando está habilitado**: hoy está deshabilitado a mano porque el commit
+necesita un fine-grained PAT (`STATUS_PUSH_TOKEN`, contents: write sobre este repo) que saltee la
+protección de `main`, y ese secret no está configurado. Para reactivarlo: crear el token, guardarlo
+como secret y correr `gh workflow enable status-cron.yml`.
+
+`data.json`, en cambio, es contenido editorial y se actualiza a mano.
 
 ## Lighthouse CI
 

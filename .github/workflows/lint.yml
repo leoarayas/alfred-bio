@@ -22,4 +22,4 @@ jobs:
         run: npm install -g htmlhint
 
       - name: Lint HTML files
-        run: htmlhint "*.html" "**/*.html" --config .htmlhintrc || true
+        run: htmlhint "*.html" "**/*.html" --config .htmlhintrc
