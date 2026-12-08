@@ -45,8 +45,9 @@ Si querés añadir un nuevo campo, mantené la convención de exponer solo métr
 `status.json` se genera con `php bin/generate-status.php`. El workflow `status-cron.yml` lo
 regenera cada 6 horas **solo cuando está habilitado**: hoy está deshabilitado a mano porque el commit
 necesita un fine-grained PAT (`STATUS_PUSH_TOKEN`, contents: write sobre este repo) que saltee la
-protección de `main`, y ese secret no está configurado. Para reactivarlo: crear el token, guardarlo
-como secret y correr `gh workflow enable status-cron.yml`.
+protección de `main`, y ese secret no está configurado. Ojo: el PAT no basta por sí solo — el usuario
+dueño del token tiene que ser admin del repo o estar en la lista de bypass de la protección. Para
+reactivarlo: crear el token, guardarlo como secret y correr `gh workflow enable status-cron.yml`.
 
 `data.json`, en cambio, es contenido editorial y se actualiza a mano.
 

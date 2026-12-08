@@ -19,7 +19,7 @@ jobs:
           node-version: '20'
 
       - name: Install htmlhint
-        run: npm install -g htmlhint
+        run: npm install -g htmlhint@1.9.2
 
       - name: Lint HTML files
         run: htmlhint "*.html" "**/*.html" --config .htmlhintrc

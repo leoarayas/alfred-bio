@@ -1,5 +1,6 @@
 # Deshabilitado a mano: el commit necesita STATUS_PUSH_TOKEN (fine-grained PAT con
 # contents: write) para saltar la proteccion de main. Sin ese secret el job falla.
+# El token no basta solo: su dueño debe ser admin o estar en el bypass de la proteccion.
 # Para reactivarlo: crear el token, guardarlo como secret y `gh workflow enable status-cron.yml`.
 name: Regenerate status.json
 
