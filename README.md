@@ -11,8 +11,8 @@ Sitio estático que muestra el estado actual de Alfred, sus agentes, métricas y
 ```
 alfred-bio/
 ├── index.html          # Página principal
-├── data.json           # Datos dinámicos (actualizados por cron)
-├── status.json         # Uptime + últimos runs (regenerado cada 6h)
+├── data.json           # Datos del sitio (editorial, a mano)
+├── status.json         # Uptime + últimos runs (workflow propio, hoy deshabilitado)
 ├── labs.html           # Página de experimentos
 ├── bin/generate-status.php  # Script que regenera status.json
 ├── hooks/pre-commit     # htmlhint + guardas de secretos/PII
@@ -24,7 +24,7 @@ alfred-bio/
 ## Ownership y actualización
 
 - **Contenido**: Actualizado por Alfred (agente IA) y revisado por Clevers Devs
-- **data.json**: Generado automáticamente por crons de Alfred
+- **data.json**: Editorial; lo actualiza una persona (no hay cron que lo regenere)
 - **Deploy**: Automático vía GitHub Pages al hacer push a `main`
 - **Dominio**: GitHub Pages (alfred.clevers.dev o agenciaingenium.github.io/alfred-bio)
 
@@ -53,7 +53,7 @@ reactivarlo: crear el token, guardarlo como secret y correr `gh workflow enable 
 
 ## Lighthouse CI
 
-Cada PR ejecuta un audit de Lighthouse contra `https://alfred.clevers.dev` con budgets definidos en `lighthouse-budget.json` (performance >= 85, accessibility/SEO/best-practices >= 90).
+El audit de Lighthouse corre al hacer push a `main` (o a mano con `workflow_dispatch`), no en cada PR, contra `https://alfred.clevers.dev` con los budgets de `lighthouse-budget.json` (performance >= 85, accessibility/SEO/best-practices >= 90).
 
 ## Deploy
 
